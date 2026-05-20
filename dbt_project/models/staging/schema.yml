@@ -1,0 +1,18 @@
+version: 2
+
+models:
+  - name: stg_stock_prices
+    description: "Cleaned and standardized stock price data from Alpha Vantage."
+    columns:
+      - name: symbol
+        description: "The stock or crypto ticker symbol (e.g., AAPL, BTC-USD)."
+        tests:
+          - not_null
+      - name: trading_date
+        description: "The date of the trade."
+        tests:
+          - not_null
+      - name: close_price
+        description: "The closing price of the asset on that day."
+        tests:
+          - not_null

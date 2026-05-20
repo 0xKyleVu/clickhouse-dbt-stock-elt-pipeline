@@ -1,0 +1,11 @@
+stock_profile:
+  target: dev
+  outputs:
+    dev:
+      type: clickhouse
+      host: clickhouse
+      port: 8123
+      user: default
+      password: password123
+      schema: default
+      secure: False

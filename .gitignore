@@ -1,0 +1,25 @@
+# Environment variables
+.env
+
+# Python caching & builds
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints
+venv/
+env/
+.venv/
+
+# dbt artifacts & dependencies
+dbt_project/target/
+dbt_project/dbt_packages/
+dbt_project/logs/
+target/
+logs/
+
+# IDE & system settings
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

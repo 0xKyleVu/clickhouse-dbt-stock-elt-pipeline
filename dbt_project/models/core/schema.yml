@@ -1,0 +1,46 @@
+version: 2
+
+models:
+  - name: dim_stocks
+    description: "Dimension table containing stock metadata and Slowly Changing Dimension (SCD) Type 2 historical records."
+    columns:
+      - name: symbol
+        description: "The stock ticker symbol (e.g. AAPL, TSLA, BTC-USD)."
+        tests:
+          - not_null
+      - name: company_name
+        description: "Official registered name of the corporation."
+      - name: sector
+        description: "Broad economic sector classification (e.g. Technology)."
+      - name: industry
+        description: "Detailed industry category (e.g. Consumer Electronics)."
+      - name: asset_class
+        description: "Asset category classification (Equity or Crypto)."
+      - name: dbt_valid_from
+        description: "SCD Type 2: Timestamp indicating when this record became active."
+      - name: dbt_valid_to
+        description: "SCD Type 2: Timestamp indicating when this record expired. NULL represents current active record."
+      - name: is_current
+        description: "Boolean flag (1 = Active/Current, 0 = Historic/Expired)."
+
+  - name: dim_date
+    description: "Date dimension for time-series analysis."
+    columns:
+      - name: date_key
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_stock_prices
+    description: "The main fact table for stock prices."
+    columns:
+      - name: price_key
+        tests:
+          - unique
+          - not_null
+      - name: symbol
+        tests:
+          - not_null
+      - name: date_key
+        tests:
+          - not_null

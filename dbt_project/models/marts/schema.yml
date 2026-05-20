@@ -1,0 +1,39 @@
+version: 2
+
+models:
+  - name: mart_stock_metrics
+    description: "Financial analytics mart calculating moving averages, technical signals (MACD, RSI), and statistical anomalies for active stocks."
+    columns:
+      - name: metric_key
+        description: "Primary key. A unique hash generated from the combination of symbol and date_key."
+        tests:
+          - unique
+          - not_null
+      - name: symbol
+        description: "The stock ticker symbol (e.g. AAPL, TSLA)."
+        tests:
+          - not_null
+      - name: date_key
+        description: "The calendar date associated with the metrics."
+        tests:
+          - not_null
+      - name: close_price
+        description: "The daily closing price of the stock."
+      - name: sma_5
+        description: "5-Day Simple Moving Average of the closing price."
+      - name: sma_20
+        description: "20-Day Simple Moving Average of the closing price."
+      - name: stddev_20
+        description: "20-Day standard deviation of the closing price, used for anomaly bounds."
+      - name: macd_line
+        description: "Moving Average Convergence Divergence line (12-day SMA minus 26-day SMA)."
+      - name: signal_line
+        description: "MACD Signal Line (9-day SMA of the MACD Line)."
+      - name: macd_histogram
+        description: "MACD Histogram (MACD Line minus Signal Line). Used to identify market momentum."
+      - name: rsi_14
+        description: "Relative Strength Index (14-day window). Ranged between 0 and 100 to show overbought/oversold conditions."
+      - name: is_anomaly
+        description: "Binary flag (1 = Price is an anomaly (> 2 stddev away from SMA 20), 0 = Normal)."
+      - name: anomaly_type
+        description: "Text label explaining the anomaly direction ('High', 'Low', or 'Normal')."

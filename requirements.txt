@@ -1,0 +1,8 @@
+alpha-vantage==2.3.1
+pandas==2.2.1
+clickhouse-connect==0.7.8
+dbt-clickhouse==1.7.2
+python-dotenv==1.0.1
+requests==2.31.0
+streamlit
+plotly
